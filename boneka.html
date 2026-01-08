@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeyiDolls - Toko Boneka Online</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* === VARIABLES === */
+        :root {
+            /* MeyiDolls Color Palette */
+            --snow: #FFF9F5ff;
+            --lavender: #D7DDF3ff;
+            --petal-frost: #FFDDE4ff;
+            --pale-sky: #D1ECFFff;
+            --lavender-veil: #F5D9FFff;
+            --dark: #333333;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --shadow-dark: rgba(0, 0, 0, 0.2);
+        }
+        
+        /* === RESET & BASE === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background-color: var(--snow);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* === SPA STRUCTURE === */
+        #app {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        #content {
+            flex: 1;
+            padding: 2rem 0;
+        }
+        
+        /* === HEADER CERIA === */
+        .header-ceria {
+            background: linear-gradient(135deg, var(--petal-frost), var(--lavender-veil));
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #FF6B8B;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        .logo-text h1 {
+            font-size: 2.2rem;
+            background: linear-gradient(45deg, #FF6B8B, #FF8E53);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+        
+        .logo-text p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: -5px;
+        }
+        
+        /* === NAVIGATION === */
+        .nav-main ul {
+            display: flex;
+            list-style: none;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-main a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .nav-main a:hover {
+            background-color: var(--lavender);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        .nav-main a.active {
+            background: linear-gradient(45deg, var(--lavender), var(--pale-sky));
+            color: #333;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        
+        /* === SEARCH BAR === */
+        .search-container {
+            position: relative;
+            width: 300px;
+            margin: 0 auto 2rem;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.8rem 1.5rem 0.8rem 3rem;
+            border: 2px solid var(--lavender);
+            border-radius: 50px;
+            font-size: 1rem;
+            background-color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--petal-frost);
+            box-shadow: 0 0 0 3px rgba(255, 221, 228, 0.3);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+        
+        /* === BANNER SLIDER === */
+        .hero-slider {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        
+        .slider-container {
+            height: 100%;
+            position: relative;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+            display: flex;
+            align-items: center;
+            padding: 0 4rem;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slide-content {
+            max-width: 600px;
+            z-index: 2;
+        }
+        
+        .slide h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .slide p {
+            font-size: 1.2rem;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            margin-bottom: 1.5rem;
+        }
+        
+        .slide-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: white;
+            color: #FF6B8B;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .slide-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .slider-nav {
+            position: absolute;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 1rem;
+            z-index: 3;
+        }
+        
+        .slider-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+        }
+        
+        .slider-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+        
+        .hero-slider:hover .slider-btn {
+            opacity: 1;
+        }
+        
+        .slider-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+        
+        /* === FILTER BUTTONS === */
+        .category-filter {
+            margin-bottom: 2rem;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+        }
+        
+        .filter-btn {
+            padding: 0.6rem 1.5rem;
+            border: 2px solid var(--lavender);
+            background: white;
+            color: var(--dark);
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover {
+            background: var(--lavender);
+            transform: translateY(-2px);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(45deg, var(--petal-frost), var(--lavender-veil));
+            border-color: transparent;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        
+        /* === PRODUCT CARDS === */
+        .products-grid {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            color: #333;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            color: #FF6B8B;
+        }
+        
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px var(--shadow);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px var(--shadow-dark);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #FF6B8B;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--lavender);
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-category {
+            font-size: 0.8rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            display: inline-block;
+            background: var(--snow);
+            padding: 0.2rem 0.8rem;
+            border-radius: 15px;
+        }
+        
+        .product-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        
+        .product-description {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FF6B8B;
+            margin-bottom: 1rem;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+        
+        .btn-buy {
+            flex: 1;
+            padding: 0.7rem;
+            background: linear-gradient(45deg, #FF6B8B, #FF8E53);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-buy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
+        }
+        
+        /* === LIMITED EDITION SECTION (ELEGANT) === */
+        .elegant-section {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 3rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .elegant-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #495057;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        /* === ABOUT PAGE (ELEGANT) === */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .about-title {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: #495057;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        
+        /* === CONTACT PAGE === */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+        
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px var(--shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--lavender);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--petal-frost);
+            box-shadow: 0 0 0 3px rgba(255, 221, 228, 0.3);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .btn-submit {
+            background: linear-gradient(45deg, #FF6B8B, #FF8E53);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+        
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 139, 0.4);
+        }
+        
+        /* === ADMIN PANEL === */
+        .admin-login {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        
+        .admin-panel {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px var(--shadow-dark);
+        }
+        
+        .admin-header {
+            background: linear-gradient(45deg, var(--lavender), var(--pale-sky));
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .admin-content {
+            padding: 2rem;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+        }
+        
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .admin-table th,
+        .admin-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .admin-table th {
+            background: var(--snow);
+            font-weight: 600;
+        }
+        
+        .btn-admin {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-edit {
+            background: var(--pale-sky);
+            color: #333;
+        }
+        
+        .btn-delete {
+            background: var(--petal-frost);
+            color: #333;
+        }
+        
+        .btn-logout {
+            background: #ff4757;
+            color: white;
+        }
+        
+        /* === LOADING SPINNER === */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--lavender);
+            border-top: 4px solid var(--petal-frost);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        
+        /* === FOOTER CERIA === */
+        .footer-ceria {
+            background: linear-gradient(135deg, var(--lavender), var(--pale-sky));
+            padding: 2.5rem 0;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: white;
+            border-radius: 50%;
+            color: #333;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+        
+        /* === RESPONSIVE DESIGN === */
+        @media (max-width: 992px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-main ul {
+                justify-content: center;
+            }
+            
+            .hero-slider {
+                height: 350px;
+            }
+            
+            .slide {
+                padding: 0 2rem;
+            }
+            
+            .slide h2 {
+                font-size: 2.2rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .products-container {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .hero-slider {
+                height: 300px;
+            }
+            
+            .slide h2 {
+                font-size: 1.8rem;
+            }
+            
+            .slide p {
+                font-size: 1rem;
+            }
+            
+            .slider-btn {
+                opacity: 1;
+                background: rgba(255, 255, 255, 0.3);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .nav-main ul {
+                gap: 0.5rem;
+            }
+            
+            .nav-main a {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-slider {
+                height: 250px;
+            }
+            
+            .slide {
+                padding: 0 1rem;
+            }
+            
+            .slide h2 {
+                font-size: 1.5rem;
+            }
+            
+            .filter-buttons {
+                gap: 0.5rem;
+            }
+            
+            .filter-btn {
+                padding: 0.5rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+        
+        /* === UTILITY CLASSES === */
+        .hidden {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .mb-3 {
+            margin-bottom: 3rem;
+        }
+        
+        .mt-3 {
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- Header akan di-render oleh JS -->
+        <div id="header-container"></div>
+        
+        <!-- Main Content untuk SPA -->
+        <main id="content">
+            <!-- Loading indicator -->
+            <div class="loading hidden" id="loading">
+                <div class="spinner"></div>
+                <p>Memuat konten...</p>
+            </div>
+            
+            <!-- Konten akan di-render dinamis di sini -->
+            <div id="dynamic-content"></div>
+        </main>
+        
+        <!-- Footer akan di-render oleh JS -->
+        <div id="footer-container"></div>
+    </div>
+
+    <script>
+        // ==================== DATA & CONFIGURATION ====================
+        
+        // Nama toko
+        const STORE_NAME = "MeyiDolls";
+        const ADMIN_CREDENTIALS = { username: "admin", password: "admin123" };
+        const WHATSAPP_NUMBER = "6285922965462";
+        
+        // Data produk default (akan disimpan di localStorage)
+        const DEFAULT_PRODUCTS = [
+            // Binatang (8 produk)
+            { 
+                id: 1, 
+                name: "Domba Wooly", 
+                category: "binatang", 
+                price: 85000, 
+                description: "Boneka domba lembut dengan bulu wol sintetis, cocok untuk tidur nyenyak", 
+                image: "https://via.placeholder.com/400x300/FFDDE4/333?text=Domba+Wooly", 
+                featured: true,
+                stock: 15
+            },
+            { 
+                id: 2, 
+                name: "Kelinci Flopsy", 
+                category: "binatang", 
+                price: 120000, 
+                description: "Kelinci putih dengan telinga panjang yang bisa digerakkan, sangat lembut", 
+                image: "https://via.placeholder.com/400x300/D7DDF3/333?text=Kelinci+Flopsy", 
+                featured: true,
+                stock: 12
+            },
+            { 
+                id: 3, 
+                name: "Alpaca Fluffy", 
+                category: "binatang", 
+                price: 150000, 
+                description: "Alpaca import dengan bulu super lembut dan mata manis, bahan premium", 
+                image: "https://via.placeholder.com/400x300/D1ECFF/333?text=Alpaca+Fluffy", 
+                featured: false,
+                stock: 8
+            },
+            { 
+                id: 4, 
+                name: "Dino Rexie", 
+                category: "binatang", 
+                price: 95000, 
+                description: "Dinosaurus hijau lucu dengan tekstur kulit yang unik, aman untuk anak", 
+                image: "https://via.placeholder.com/400x300/F5D9FF/333?text=Dino+Rexie", 
+                featured: true,
+                stock: 20
+            },
+            { 
+                id: 5, 
+                name: "Bebek Quacky", 
+                category: "binatang", 
+                price: 75000, 
+                description: "Bebek kuning dengan paruh oranye dan pita biru, suara mencuit", 
+                image: "https://via.placeholder.com/400x300/FFDDE4/333?text=Bebek+Quacky", 
+                featured: false,
+                stock: 25
+            },
+            { 
+                id: 6, 
+                name: "Panda Po", 
+                category: "binatang", 
+                price: 180000, 
+                description: "Panda hitam putih dengan ekspresi menggemaskan, bulu sangat halus", 
+                image: "https://via.placeholder.com/400x300/D7DDF3/333?text=Panda+Po", 
+                featured: true,
+                stock: 10
+            },
+            { 
+                id: 7, 
+                name: "Rubah Foxy", 
+                category: "binatang", 
+                price: 130000, 
+                description: "Rubah coklat dengan ekor lebat dan detail realistis, koleksi premium", 
+                image: "https://via.placeholder.com/400x300/D1ECFF/333?text=Rubah+Foxy", 
+                featured: false,
+                stock: 7
+            },
+            { 
+                id: 8, 
+                name: "Kucing Mochi", 
+                category: "binatang", 
+                price: 110000, 
+                description: "Kucing abu-abu dengan badan empuk seperti mochi, sangat nyaman dipeluk", 
+                image: "https://via.placeholder.com/400x300/F5D9FF/333?text=Kucing+Mochi", 
+                featured: true,
+                stock: 18
+            },
+            
+            // Karakter (7 produk)
+            { 
+                id: 9, 
+                name: "Winnie The Pooh", 
+                category: "karakter", 
+                price: 200000, 
+                description: "Beruang madu klasik dengan baju merah khasnya, karakter resmi Disney", 
+                image: "https://via.placeholder.com/400x300/FFDDE4/333?text=Winnie+Pooh", 
+                featured: true,
+                stock: 15
+            },
+            { 
+                id: 10, 
+                name: "Elsa Frozen", 
+                category: "karakter", 
+                price: 250000, 
+                description: "Ratu salju dengan gaun biru kristal yang cantik, aksesori detail", 
+                image: "https://via.placeholder.com/400x300/D7DDF3/333?text=Elsa+Frozen", 
+                featured: true,
+                stock: 9
+            },
+            { 
+                id: 11, 
+                name: "Anna Frozen", 
+                category: "karakter", 
+                price: 250000, 
+                description: "Adik Elsa dengan gaun hijau dan rambut merah, karakter lengkap", 
+                image: "https://via.placeholder.com/400x300/D1ECFF/333?text=Anna+Frozen", 
+                featured: false,
+                stock: 9
+            },
+            { 
+                id: 12, 
+                name: "Cinderella", 
+                category: "karakter", 
+                price: 220000, 
+                description: "Putri dengan gaun biru dan sepatu kaca, karakter klasik Disney", 
+                image: "https://via.placeholder.com/400x300/F5D9FF/333?text=Cinderella", 
+                featured: true,
+                stock: 11
+            },
+            { 
+                id: 13, 
+                name: "Ariel Little Mermaid", 
+                category: "karakter", 
+                price: 230000, 
+                description: "Putri duyung dengan rambut merah dan ekar mutiara, ekor berkilau", 
+                image: "https://via.placeholder.com/400x300/FFDDE4/333?text=Ariel+Mermaid", 
+                featured: false,
+                stock: 6
+            },
+            { 
+                id: 14, 
+                name: "Svan Trolls", 
+                category: "karakter", 
+                price: 90000, 
+                description: "Karakter troll dengan rambut warna-warni yang bisa disisir, interaktif", 
+                image: "https://via.placeholder.com/400x300/D7DDF3/333?text=Svan+Trolls", 
+                featured: true,
+                stock: 22
+            },
+            { 
+                id: 15, 
+                name: "Loopy", 
+                category: "karakter", 
+                price: 85000, 
+                description: "Karakter kelinci lucu dari serial animasi Korea, ekspresi menggemaskan", 
+                image: "https://via.placeholder.com/400x300/D1ECFF/333?text=Loopy", 
+                featured: false,
+                stock: 30
+            },
+            
+            // Edukasi (5 produk)
+            { 
+                id: 16, 
+                name: "Boneka Huruf ABC", 
+                category: "edukasi", 
+                price: 65000, 
+                description: "Set 26 boneka huruf untuk belajar membaca, bahan katun aman", 
+                image: "https://via.placeholder.com/400x300/F5D9FF/333?text=Huruf+ABC", 
+                featured: true,
+                stock: 35
+            },
+            { 
+                id: 17, 
+                name: "Boneka Angka 123", 
+                category: "edukasi", 
+                price: 65000, 
+                description: "Boneka angka 0-9 dengan warna berbeda, belajar berhitung menyenangkan", 
+                image: "https://via.placeholder.com/400x300/FFDDE4/333?text=Angka+123", 
+                featured: false,
+                stock: 30
+            },
+            { 
+                id: 18, 
+                name: "Boneka Bentuk Geometri", 
+                category: "edukasi", 
+                price: 70000, 
+                description: "Set bentuk lingkaran, segitiga, persegi, dll untuk pembelajaran visual", 
+                image: "https://via.placeholder.com/400x300/D7DDF3/333?text=Bentuk+Geometri", 
+                featured: true,
+                stock: 25
+            },
+            { 
+                id: 19, 
+                name: "Boneka Warna Pelangi", 
+                category: "edukasi", 
+                price: 75000, 
+                description: "7 boneka dengan warna pelangi untuk belajar warna, sangat edukatif", 
+                image: "https://via.placeholder.com/400x300/D1ECFF/333?text=Warna+Pelangi", 
+                featured: false,
+                stock: 20
+            },
+            { 
+                id: 20, 
+                name: "Boneka Buah-buahan", 
+                category: "edukasi", 
+                price: 80000, 
+                description: "Set boneka buah apel, jeruk, pisang, anggur untuk belajar buah", 
+                image: "https://via.placeholder.com/400x300/F5D9FF/333?text=Buah-buahan", 
+                featured: true,
+                stock: 28
+            },
+            
+            // Tradisional (5 produk)
+            { 
+                id: 21, 
+                name: "Wayang Golek Mini", 
+                category: "tradisional", 
+                price: 55000, 
+                description: "Wayang golek kayu ukuran mini dengan baju batik, budaya Indonesia", 
+                image: "https://via.placeholder.com/400x300/FFDDE4/333?text=Wayang+Golek", 
+                featured: true,
+                stock: 40
+            },
+            { 
+                id: 22, 
+                name: "Boneka Kain Flanel", 
+                category: "tradisional", 
+                price: 45000, 
+                description: "Boneka tangan dari kain flanel dengan jahitan rapi, handmade lokal", 
+                image: "https://via.placeholder.com/400x300/D7DDF3/333?text=Kain+Flanel", 
+                featured: false,
+                stock: 50
+            },
+            { 
+                id: 23, 
+                name: "Boneka Tangan Katun", 
+                category: "tradisional", 
+                price: 35000, 
+                description: "Boneka sarung tangan dari katun organik, aman untuk bayi", 
+                image: "https://via.placeholder.com/400x300/D1ECFF/333?text=Tangan+Katun", 
+                featured: true,
+                stock: 60
+            },
+            { 
+                id: 24, 
+                name: "Boneka Sarung Bantal", 
+                category: "tradisional", 
+                price: 40000, 
+                description: "Boneka berbentuk sarung bantal karakter lucu, multifungsi", 
+                image: "https://via.placeholder.com/400x300/F5D9FF/333?text=Sarung+Bantal", 
+                featured: false,
+                stock: 45
+            },
+            { 
+                id: 25, 
+                name: "Boneka Meronce", 
+                category: "tradisional", 
+                price: 50000, 
+                description: "Boneka dari manik-manik dengan pola tradisional, karya pengrajin lokal", 
+                image: "https://via.placeholder.com/400x300/FFDDE4/333?text=Boneka+Meronce", 
+                featured: true,
+                stock: 30
+            },
+            
+            // Limited Edition (4 produk)
+            { 
+                id: 26, 
+                name: "Giant Teddy Bear 150cm", 
+                category: "limited", 
+                price: 500000, 
+                description: "Beruang raksasa import USA, bulu super lembut, tinggi 150cm, limited stock", 
+                image: "https://via.placeholder.com/400x300/D7DDF3/333?text=Giant+Teddy", 
+                featured: true,
+                stock: 3
+            },
+            { 
+                id: 27, 
+                name: "Alpaca Raksasa 120cm", 
+                category: "limited", 
+                price: 450000, 
+                description: "Alpaca import Jepang, bulu premium, tinggi 120cm, edisi terbatas", 
+                image: "https://via.placeholder.com/400x300/D1ECFF/333?text=Alpaca+Raksasa", 
+                featured: true,
+                stock: 2
+            },
+            { 
+                id: 28, 
+                name: "Dragon Fantasy 100cm", 
+                category: "limited", 
+                price: 400000, 
+                description: "Naga fantasi import Eropa, sayap bisa dibentangkan, koleksi eksklusif", 
+                image: "https://via.placeholder.com/400x300/F5D9FF/333?text=Dragon+Fantasy", 
+                featured: true,
+                stock: 4
+            },
+            { 
+                id: 29, 
+                name: "Unicorn Magical 130cm", 
+                category: "limited", 
+                price: 480000, 
+                description: "Unicorn import Korea, tanduk berkilau, rambut warna-warni, sangat langka", 
+                image: "https://via.placeholder.com/400x300/FFDDE4/333?text=Unicorn+Magical", 
+                featured: true,
+                stock: 3
+            }
+        ];
+        
+        // Data banner
+        const BANNERS = [
+            { 
+                id: 1,
+                title: "Diskon 30% Boneka Binatang!", 
+                subtitle: "Khusus minggu ini saja",
+                image: "https://via.placeholder.com/1200x400/FFDDE4/333?text=Diskon+30%+Boneka+Binatang",
+                bgColor: "var(--petal-frost)",
+                link: "#/produk?kategori=binatang"
+            },
+            { 
+                id: 2,
+                title: "Koleksi Disney Terbaru", 
+                subtitle: "Elsa, Anna, Winnie The Pooh",
+                image: "https://via.placeholder.com/1200x400/D1ECFF/333?text=Koleksi+Disney+Terbaru", 
+                bgColor: "var(--pale-sky)",
+                link: "#/produk?kategori=karakter"
+            },
+            { 
+                id: 3,
+                title: "Boneka Beruang Raksasa Import", 
+                subtitle: "Limited Edition dari USA",
+                image: "https://via.placeholder.com/1200x400/F5D9FF/333?text=Boneka+Raksasa+Limited+Edition", 
+                bgColor: "var(--lavender-veil)",
+                link: "#/koleksi"
+            },
+            { 
+                id: 4,
+                title: "Boneka Edukasi untuk Si Kecil", 
+                subtitle: "Belajar sambil bermain",
+                image: "https://via.placeholder.com/1200x400/D7DDF3/333?text=Boneka+Edukasi+untuk+Anak", 
+                bgColor: "var(--lavender)",
+                link: "#/produk?kategori=edukasi"
+            },
+            { 
+                id: 5,
+                title: "Temukan 100+ Boneka Lucu", 
+                subtitle: "Harga mulai dari Rp 35.000",
+                image: "https://via.placeholder.com/1200x400/FFF9F5/333?text=MeyiDolls+-+100%2B+Boneka+Lucu", 
+                bgColor: "var(--snow)",
+                link: "#/produk"
+            }
+        ];
+        
+        // Kategori produk
+        const CATEGORIES = [
+            { id: 'all', name: 'Semua', icon: 'fas fa-star' },
+            { id: 'binatang', name: 'Binatang', icon: 'fas fa-paw' },
+            { id: 'karakter', name: 'Karakter', icon: 'fas fa-user' },
+            { id: 'edukasi', name: 'Edukasi', icon: 'fas fa-graduation-cap' },
+            { id: 'tradisional', name: 'Tradisional', icon: 'fas fa-flag' },
+            { id: 'limited', name: 'Limited Edition', icon: 'fas fa-crown' }
+        ];
+        
+        // ==================== UTILITY FUNCTIONS ====================
+        
+        // Format harga ke Rupiah
+        function formatPrice(price) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(price);
+        }
+        
+        // Simpan ke localStorage
+        function saveToLocalStorage(key, data) {
+            try {
+                localStorage.setItem(key, JSON.stringify(data));
+                return true;
+            } catch (e) {
+                console.error('Error saving to localStorage:', e);
+                return false;
+            }
+        }
+        
+        // Load dari localStorage
+        function loadFromLocalStorage(key) {
+            try {
+                const data = localStorage.getItem(key);
+                return data ? JSON.parse(data) : null;
+            } catch (e) {
+                console.error('Error loading from localStorage:', e);
+                return null;
+            }
+        }
+        
+        // Inisialisasi data produk
+        function initializeProducts() {
+            let products = loadFromLocalStorage('meyidolls_products');
+            if (!products) {
+                products = DEFAULT_PRODUCTS;
+                saveToLocalStorage('meyidolls_products', products);
+            }
+            return products;
+        }
+        
+        // Inisialisasi pesanan
+        function initializeOrders() {
+            let orders = loadFromLocalStorage('meyidolls_orders');
+            if (!orders) {
+                orders = [];
+                saveToLocalStorage('meyidolls_orders', orders);
+            }
+            return orders;
+        }
+        
+        // Cek login admin
+        function checkAdminLogin() {
+            const admin = loadFromLocalStorage('meyidolls_admin');
+            return admin && admin.loggedIn === true;
+        }
+        
+        // ==================== COMPONENT RENDERERS ====================
+        
+        // Render header
+        function renderHeader() {
+            const isAdminLoggedIn = checkAdminLogin();
+            return `
+                <header class="header-ceria">
+                    <div class="container">
+                        <div class="header-content">
+                            <div class="logo">
+                                <div class="logo-icon">
+                                    <i class="fas fa-bear"></i>
+                                </div>
+                                <div class="logo-text">
+                                    <h1>${STORE_NAME}</h1>
+                                    <p>Teman boneka terbaik untuk semua usia</p>
+                                </div>
+                            </div>
+                            
+                            <nav class="nav-main">
+                                <ul>
+                                    <li><a href="#/" class="nav-link" data-page="home"><i class="fas fa-home"></i> Home</a></li>
+                                    <li><a href="#/produk" class="nav-link" data-page="products"><i class="fas fa-store"></i> Produk</a></li>
+                                    <li><a href="#/koleksi" class="nav-link" data-page="limited"><i class="fas fa-crown"></i> Koleksi</a></li>
+                                    <li><a href="#/about" class="nav-link" data-page="about"><i class="fas fa-heart"></i> About</a></li>
+                                    <li><a href="#/contact" class="nav-link" data-page="contact"><i class="fas fa-phone"></i> Contact</a></li>
+                                    ${isAdminLoggedIn ? 
+                                        '<li><a href="#/admin" class="nav-link" data-page="admin"><i class="fas fa-user-shield"></i> Admin</a></li>' : 
+                                        '<li><a href="#/admin" class="nav-link" data-page="admin"><i class="fas fa-lock"></i> Admin</a></li>'
+                                    }
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </header>
+            `;
+        }
+        
+        // Render footer
+        function renderFooter() {
+            return `
+                <footer class="footer-ceria">
+                    <div class="container">
+                        <div class="footer-content">
+                            <div class="footer-logo">
+                                <i class="fas fa-bear"></i> ${STORE_NAME}
+                            </div>
+                            <p>Koleksi boneka terlengkap untuk anak-anak dan kolektor</p>
+                            
+                            <div class="social-links">
+                                <a href="https://wa.me/${WHATSAPP_NUMBER}" class="social-link" target="_blank">
+                                    <i class="fab fa-whatsapp"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-facebook"></i>
+                                </a>
+                                <a href="#" class="social-link">
+                                    <i class="fab fa-tiktok"></i>
+                                </a>
+                            </div>
+                            
+                            <p>&copy; 2025 ${STORE_NAME}. Semua boneka dibuat dengan cinta <i class="fas fa-heart" style="color: #ff4757;"></i></p>
+                            <p><i class="fab fa-whatsapp"></i> WhatsApp: 0859-2296-5462</p>
+                        </div>
+                    </div>
+                </footer>
+            `;
+        }
+        
+        // Render search bar
+        function renderSearchBar() {
+            return `
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Cari boneka...">
+                </div>
+            `;
+        }
+        
+        // Render filter buttons
+        function renderFilterButtons(activeCategory = 'all') {
+            return `
+                <div class="category-filter">
+                    <div class="filter-buttons">
+                        ${CATEGORIES.map(cat => `
+                            <button class="filter-btn ${cat.id === activeCategory ? 'active' : ''}" 
+                                    data-category="${cat.id}">
+                                <i class="${cat.icon}"></i> ${cat.name}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Render produk card
+        function renderProductCard(product) {
+            return `
+                <div class="product-card" data-id="${product.id}" data-category="${product.category}">
+                    ${product.category === 'limited' ? '<span class="product-badge">Limited Edition</span>' : ''}
+                    ${product.featured ? '<span class="product-badge" style="background: #4cd964;">Featured</span>' : ''}
+                    
+                    <img src="${product.image}" alt="${product.name}" class="product-image">
+                    
+                    <div class="product-info">
+                        <span class="product-category">${product.category.toUpperCase()}</span>
+                        <h3 class="product-name">${product.name}</h3>
+                        <p class="product-description">${product.description}</p>
+                        <div class="product-price">${formatPrice(product.price)}</div>
+                        <div class="product-stock">Stok: ${product.stock} unit</div>
+                        
+                        <div class="product-actions">
+                            <button class="btn-buy" onclick="orderViaWhatsApp('${product.name}', ${product.price})">
+                                <i class="fab fa-whatsapp"></i> Beli via WhatsApp
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Render produk grid
+        function renderProductsGrid(products, title = "Produk Kami") {
+            if (products.length === 0) {
+                return `
+                    <div class="text-center">
+                        <h3 class="section-title"><i class="fas fa-search"></i> Produk Tidak Ditemukan</h3>
+                        <p>Tidak ada produk yang sesuai dengan pencarian atau filter.</p>
+                    </div>
+                `;
+            }
+            
+            return `
+                <div class="products-grid">
+                    <h2 class="section-title"><i class="fas fa-star"></i> ${title}</h2>
+                    <div class="products-container">
+                        ${products.map(product => renderProductCard(product)).join('')}
+                    </div>
+                </div>
+            `;
+        }
+        
+        // ==================== PAGE RENDERERS ====================
+        
+        // Homepage
+        function renderHome() {
+            const products = initializeProducts();
+            const featuredProducts = products.filter(p => p.featured);
+            
+            return `
+                <!-- Slider Banner -->
+                <section class="hero-slider" id="heroSlider">
+                    <div class="slider-container" id="sliderContainer"></div>
+                    <div class="slider-nav">
+                        <button class="slider-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+                        <button class="slider-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="slider-dots" id="sliderDots"></div>
+                </section>
+                
+                <!-- Search Bar -->
+                ${renderSearchBar()}
+                
+                <!-- Filter Buttons -->
+                ${renderFilterButtons()}
+                
+                <!-- Featured Products -->
+                ${renderProductsGrid(featuredProducts, "Produk Unggulan")}
+                
+                <!-- Limited Edition Preview -->
+                <div class="elegant-section">
+                    <h2 class="elegant-title"><i class="fas fa-crown"></i> Koleksi Limited Edition</h2>
+                    <p class="text-center" style="font-size: 1.1rem; color: #666; margin-bottom: 2rem;">
+                        Boneka eksklusif import dengan kualitas premium dan jumlah terbatas
+                    </p>
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <a href="#/koleksi" class="slide-btn">Lihat Semua Koleksi</a>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Halaman Produk
+        function renderProducts() {
+            const products = initializeProducts();
+            const params = new URLSearchParams(window.location.hash.split('?')[1]);
+            const category = params.get('kategori') || 'all';
+            
+            let filteredProducts = products;
+            if (category !== 'all') {
+                filteredProducts = products.filter(p => p.category === category);
+            }
+            
+            return `
+                <div class="container">
+                    <h1 class="section-title"><i class="fas fa-store"></i> Katalog Produk</h1>
+                    
+                    <!-- Search Bar -->
+                    ${renderSearchBar()}
+                    
+                    <!-- Filter Buttons -->
+                    ${renderFilterButtons(category)}
+                    
+                    <!-- Products Grid -->
+                    ${renderProductsGrid(filteredProducts, "Semua Produk")}
+                </div>
+            `;
+        }
+        
+        // Halaman Koleksi Limited
+        function renderLimited() {
+            const products = initializeProducts();
+            const limitedProducts = products.filter(p => p.category === 'limited');
+            
+            return `
+                <div class="container">
+                    <div class="elegant-section">
+                        <h1 class="elegant-title"><i class="fas fa-crown"></i> Koleksi Limited Edition</h1>
+                        <p class="text-center" style="font-size: 1.2rem; color: #666; margin-bottom: 3rem;">
+                            Boneka eksklusif import dengan kualitas premium. Setiap koleksi diproduksi dalam jumlah terbatas.
+                        </p>
+                        
+                        <!-- Search Bar -->
+                        ${renderSearchBar()}
+                        
+                        <!-- Limited Products Grid -->
+                        ${renderProductsGrid(limitedProducts, "Koleksi Limited Edition")}
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Halaman About
+        function renderAbout() {
+            return `
+                <div class="container">
+                    <div class="elegant-section">
+                        <div class="about-content">
+                            <h1 class="about-title">Tentang ${STORE_NAME}</h1>
+                            <p class="about-text">
+                                ${STORE_NAME} didirikan pada tahun 2025 dengan misi untuk menghadirkan kebahagiaan melalui boneka berkualitas tinggi. 
+                                Kami percaya bahwa setiap boneka memiliki cerita tersendiri dan dapat menjadi teman terbaik bagi siapa saja.
+                            </p>
+                            <p class="about-text">
+                                Koleksi kami mencakup berbagai jenis boneka, mulai dari boneka binatang yang menggemaskan, karakter Disney yang disukai anak-anak, 
+                                boneka edukasi untuk pembelajaran, hingga koleksi limited edition import yang eksklusif.
+                            </p>
+                            <p class="about-text">
+                                Semua produk kami dipilih dengan teliti untuk memastikan kualitas, keamanan, dan daya tahan. 
+                                Kami berkomitmen untuk memberikan pengalaman berbelanja yang menyenangkan dan pelayanan terbaik.
+                            </p>
+                            
+                            <div style="margin-top: 3rem;">
+                                <h2 style="margin-bottom: 1.5rem; color: #495057;">Visi & Misi</h2>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                                    <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                                        <h3 style="color: #FF6B8B; margin-bottom: 1rem;"><i class="fas fa-eye"></i> Visi</h3>
+                                        <p>Menjadi toko boneka online terpercaya yang menyebarkan kebahagiaan melalui koleksi boneka berkualitas.</p>
+                                    </div>
+                                    <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                                        <h3 style="color: #FF6B8B; margin-bottom: 1rem;"><i class="fas fa-bullseye"></i> Misi</h3>
+                                        <p>Menyediakan boneka berkualitas tinggi dengan harga terjangkau dan pelayanan pelanggan terbaik.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Halaman Contact
+        function renderContact() {
+            return `
+                <div class="container">
+                    <h1 class="section-title"><i class="fas fa-phone"></i> Hubungi Kami</h1>
+                    
+                    <div class="contact-grid">
+                        <!-- Informasi Kontak -->
+                        <div class="contact-info">
+                            <h2 style="margin-bottom: 1.5rem; color: #333;">Informasi Kontak</h2>
+                            
+                            <div style="margin-bottom: 2rem;">
+                                <h3 style="color: #FF6B8B; margin-bottom: 1rem;"><i class="fas fa-map-marker-alt"></i> Lokasi</h3>
+                                <p>Jl. Boneka No. 123, Malang</p>
+                            </div>
+                            
+                            <div style="margin-bottom: 2rem;">
+                                <h3 style="color: #FF6B8B; margin-bottom: 1rem;"><i class="fab fa-whatsapp"></i> WhatsApp</h3>
+                                <p>0859-2296-5462</p>
+                                <p>Buka: 08:00 - 21:00 WIB</p>
+                            </div>
+                            
+                            <div style="margin-bottom: 2rem;">
+                                <h3 style="color: #FF6B8B; margin-bottom: 1rem;"><i class="fas fa-envelope"></i> Email</h3>
+                                <p>info@meyidolls.com</p>
+                            </div>
+                            
+                            <div>
+                                <h3 style="color: #FF6B8B; margin-bottom: 1rem;"><i class="fas fa-clock"></i> Jam Operasional</h3>
+                                <p>Senin - Jumat: 08:00 - 21:00 WIB</p>
+                                <p>Sabtu - Minggu: 09:00 - 22:00 WIB</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Form Kontak -->
+                        <div class="contact-form">
+                            <h2 style="margin-bottom: 1.5rem; color: #333;">Kirim Pesan</h2>
+                            
+                            <form id="contactForm">
+                                <div class="form-group">
+                                    <label for="name">Nama Lengkap</label>
+                                    <input type="text" id="name" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="email">Email</label>
+                                    <input type="email" id="email" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="phone">Nomor WhatsApp</label>
+                                    <input type="tel" id="phone" class="form-control" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="message">Pesan</label>
+                                    <textarea id="message" class="form-control" required></textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn-submit">
+                                    <i class="fas fa-paper-plane"></i> Kirim Pesan
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Halaman Admin Login
+        function renderAdminLogin() {
+            return `
+                <div class="container">
+                    <div class="admin-login">
+                        <h1 style="text-align: center; margin-bottom: 2rem; color: #333;">
+                            <i class="fas fa-lock"></i> Admin Login
+                        </h1>
+                        
+                        <form id="adminLoginForm">
+                            <div class="form-group">
+                                <label for="username">Username</label>
+                                <input type="text" id="username" class="form-control" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" class="form-control" required>
+                            </div>
+                            
+                            <button type="submit" class="btn-submit">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </button>
+                        </form>
+                        
+                        <div style="margin-top: 2rem; text-align: center; color: #666;">
+                            <p>Default credentials:</p>
+                            <p>Username: <strong>admin</strong></p>
+                            <p>Password: <strong>admin123</strong></p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Halaman Admin Dashboard
+        function renderAdminDashboard() {
+            const products = initializeProducts();
+            const orders = initializeOrders();
+            
+            return `
+                <div class="container">
+                    <div class="admin-panel">
+                        <!-- Admin Header -->
+                        <div class="admin-header">
+                            <h2 style="color: #333;">
+                                <i class="fas fa-user-shield"></i> Admin Dashboard
+                            </h2>
+                            <button class="btn-admin btn-logout" onclick="logoutAdmin()">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                        
+                        <!-- Admin Content -->
+                        <div class="admin-content">
+                            <!-- Statistik -->
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                                <div style="background: var(--snow); padding: 1.5rem; border-radius: 10px; text-align: center;">
+                                    <h3 style="color: #333;">Total Produk</h3>
+                                    <p style="font-size: 2rem; font-weight: bold; color: #FF6B8B;">${products.length}</p>
+                                </div>
+                                <div style="background: var(--snow); padding: 1.5rem; border-radius: 10px; text-align: center;">
+                                    <h3 style="color: #333;">Total Pesanan</h3>
+                                    <p style="font-size: 2rem; font-weight: bold; color: #4cd964;">${orders.length}</p>
+                                </div>
+                                <div style="background: var(--snow); padding: 1.5rem; border-radius: 10px; text-align: center;">
+                                    <h3 style="color: #333;">Produk Limited</h3>
+                                    <p style="font-size: 2rem; font-weight: bold; color: #ff9500;">${products.filter(p => p.category === 'limited').length}</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Form Tambah Produk -->
+                            <div style="background: var(--snow); padding: 2rem; border-radius: 10px; margin-bottom: 2rem;">
+                                <h3 style="margin-bottom: 1.5rem; color: #333;">Tambah Produk Baru</h3>
+                                
+                                <form id="addProductForm">
+                                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                                        <div class="form-group">
+                                            <label for="productName">Nama Produk</label>
+                                            <input type="text" id="productName" class="form-control" required>
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="productCategory">Kategori</label>
+                                            <select id="productCategory" class="form-control" required>
+                                                <option value="">Pilih Kategori</option>
+                                                ${CATEGORIES.filter(cat => cat.id !== 'all').map(cat => 
+                                                    `<option value="${cat.id}">${cat.name}</option>`
+                                                ).join('')}
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+                                        <div class="form-group">
+                                            <label for="productPrice">Harga (Rp)</label>
+                                            <input type="number" id="productPrice" class="form-control" required min="1000">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label for="productStock">Stok</label>
+                                            <input type="number" id="productStock" class="form-control" required min="0">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="productDescription">Deskripsi</label>
+                                        <textarea id="productDescription" class="form-control" rows="3" required></textarea>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label for="productImage">URL Gambar</label>
+                                        <input type="text" id="productImage" class="form-control" placeholder="https://..." required>
+                                    </div>
+                                    
+                                    <div style="margin-bottom: 1rem;">
+                                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                                            <input type="checkbox" id="productFeatured">
+                                            <span>Tandai sebagai Featured Product</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn-submit">
+                                        <i class="fas fa-plus"></i> Tambah Produk
+                                    </button>
+                                </form>
+                            </div>
+                            
+                            <!-- Daftar Produk -->
+                            <div>
+                                <h3 style="margin-bottom: 1.5rem; color: #333;">Daftar Produk</h3>
+                                
+                                <div class="table-container">
+                                    <table class="admin-table">
+                                        <thead>
+                                            <tr>
+                                                <th>ID</th>
+                                                <th>Nama</th>
+                                                <th>Kategori</th>
+                                                <th>Harga</th>
+                                                <th>Stok</th>
+                                                <th>Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            ${products.map(product => `
+                                                <tr>
+                                                    <td>${product.id}</td>
+                                                    <td>${product.name}</td>
+                                                    <td>${product.category}</td>
+                                                    <td>${formatPrice(product.price)}</td>
+                                                    <td>${product.stock}</td>
+                                                    <td>
+                                                        <button class="btn-admin btn-edit" onclick="editProduct(${product.id})">
+                                                            <i class="fas fa-edit"></i> Edit
+                                                        </button>
+                                                        <button class="btn-admin btn-delete" onclick="deleteProduct(${product.id})">
+                                                            <i class="fas fa-trash"></i> Hapus
+                                                        </button>
+                                                    </td>
+                                                </tr>
+                                            `).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // ==================== SLIDER FUNCTIONS ====================
+        
+        let currentSlide = 0;
+        let slideInterval;
+        
+        // Inisialisasi slider
+        function initSlider() {
+            const sliderContainer = document.getElementById('sliderContainer');
+            const sliderDots = document.getElementById('sliderDots');
+            
+            if (!sliderContainer) return;
+            
+            // Render slides
+            sliderContainer.innerHTML = BANNERS.map((banner, index) => `
+                <div class="slide ${index === 0 ? 'active' : ''}" 
+                     style="background: ${banner.bgColor};">
+                    <div class="slide-content">
+                        <h2>${banner.title}</h2>
+                        <p>${banner.subtitle}</p>
+                        <a href="${banner.link}" class="slide-btn">Lihat Sekarang</a>
+                    </div>
+                </div>
+            `).join('');
+            
+            // Render dots
+            sliderDots.innerHTML = BANNERS.map((_, index) => `
+                <div class="dot ${index === 0 ? 'active' : ''}" data-index="${index}"></div>
+            `).join('');
+            
+            // Event listeners
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const dots = document.querySelectorAll('.dot');
+            
+            if (prevBtn) prevBtn.addEventListener('click', showPrevSlide);
+            if (nextBtn) nextBtn.addEventListener('click', showNextSlide);
+            
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const index = parseInt(dot.getAttribute('data-index'));
+                    goToSlide(index);
+                });
+            });
+            
+            // Start autoplay
+            startAutoplay();
+            
+            // Pause autoplay on hover
+            const slider = document.getElementById('heroSlider');
+            if (slider) {
+                slider.addEventListener('mouseenter', pauseAutoplay);
+                slider.addEventListener('mouseleave', startAutoplay);
+            }
+        }
+        
+        function showNextSlide() {
+            currentSlide = (currentSlide + 1) % BANNERS.length;
+            updateSlider();
+        }
+        
+        function showPrevSlide() {
+            currentSlide = (currentSlide - 1 + BANNERS.length) % BANNERS.length;
+            updateSlider();
+        }
+        
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlider();
+        }
+        
+        function updateSlider() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            
+            slides.forEach((slide, index) => {
+                slide.classList.toggle('active', index === currentSlide);
+            });
+            
+            dots.forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+        
+        function startAutoplay() {
+            if (slideInterval) clearInterval(slideInterval);
+            slideInterval = setInterval(showNextSlide, 2000); // 2 detik
+        }
+        
+        function pauseAutoplay() {
+            if (slideInterval) {
+                clearInterval(slideInterval);
+                slideInterval = null;
+            }
+        }
+        
+        // ==================== EVENT HANDLERS ====================
+        
+        // WhatsApp order
+        function orderViaWhatsApp(productName, productPrice) {
+            const message = `Halo, saya ingin memesan:
+📦 Produk: ${productName}
+total produk yang dipesan : 1
+💰 Harga: Rp ${productPrice}
+alamat : [Alamat akan diisi]`;
+            
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`, '_blank');
+            
+            // Simpan pesanan
+            const orders = initializeOrders();
+            orders.push({
+                id: Date.now(),
+                product: productName,
+                price: productPrice,
+                date: new Date().toLocaleString('id-ID'),
+                status: 'pending'
+            });
+            saveToLocalStorage('meyidolls_orders', orders);
+        }
+        
+        // Search produk
+        function setupSearch() {
+            const searchInput = document.getElementById('searchInput');
+            if (!searchInput) return;
+            
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const products = initializeProducts();
+                
+                const filteredProducts = products.filter(product => 
+                    product.name.toLowerCase().includes(searchTerm) ||
+                    product.description.toLowerCase().includes(searchTerm) ||
+                    product.category.toLowerCase().includes(searchTerm)
+                );
+                
+                const productsContainer = document.querySelector('.products-container');
+                if (productsContainer) {
+                    if (filteredProducts.length === 0) {
+                        productsContainer.innerHTML = `
+                            <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">
+                                <i class="fas fa-search" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                                <h3>Tidak ada produk yang ditemukan</h3>
+                                <p>Coba kata kunci lain atau lihat semua produk</p>
+                            </div>
+                        `;
+                    } else {
+                        productsContainer.innerHTML = filteredProducts.map(product => 
+                            renderProductCard(product)
+                        ).join('');
+                    }
+                }
+            });
+        }
+        
+        // Filter kategori
+        function setupFilterButtons() {
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('filter-btn')) {
+                    // Update active button
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    e.target.classList.add('active');
+                    
+                    // Filter produk
+                    const category = e.target.getAttribute('data-category');
+                    const products = initializeProducts();
+                    
+                    let filteredProducts = products;
+                    if (category !== 'all') {
+                        filteredProducts = products.filter(p => p.category === category);
+                    }
+                    
+                    const productsContainer = document.querySelector('.products-container');
+                    if (productsContainer) {
+                        productsContainer.innerHTML = filteredProducts.map(product => 
+                            renderProductCard(product)
+                        ).join('');
+                    }
+                }
+            });
+        }
+        
+        // Admin login
+        function setupAdminLogin() {
+            const loginForm = document.getElementById('adminLoginForm');
+            if (loginForm) {
+                loginForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const username = document.getElementById('username').value;
+                    const password = document.getElementById('password').value;
+                    
+                    if (username === ADMIN_CREDENTIALS.username && password === ADMIN_CREDENTIALS.password) {
+                        saveToLocalStorage('meyidolls_admin', { loggedIn: true });
+                        alert('Login berhasil!');
+                        renderComponent('admin');
+                    } else {
+                        alert('Username atau password salah!');
+                    }
+                });
+            }
+        }
+        
+        // Admin logout
+        function logoutAdmin() {
+            localStorage.removeItem('meyidolls_admin');
+            alert('Logout berhasil!');
+            renderComponent('home');
+        }
+        
+        // Tambah produk
+        function setupAddProduct() {
+            const addForm = document.getElementById('addProductForm');
+            if (addForm) {
+                addForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const products = initializeProducts();
+                    const newProduct = {
+                        id: Date.now(),
+                        name: document.getElementById('productName').value,
+                        category: document.getElementById('productCategory').value,
+                        price: parseInt(document.getElementById('productPrice').value),
+                        stock: parseInt(document.getElementById('productStock').value),
+                        description: document.getElementById('productDescription').value,
+                        image: document.getElementById('productImage').value,
+                        featured: document.getElementById('productFeatured').checked
+                    };
+                    
+                    products.push(newProduct);
+                    saveToLocalStorage('meyidolls_products', products);
+                    
+                    alert('Produk berhasil ditambahkan!');
+                    this.reset();
+                    renderComponent('admin');
+                });
+            }
+        }
+        
+        // Edit produk
+        function editProduct(productId) {
+            const products = initializeProducts();
+            const product = products.find(p => p.id === productId);
+            
+            if (!product) return;
+            
+            // Isi form dengan data produk
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productCategory').value = product.category;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productStock').value = product.stock;
+            document.getElementById('productDescription').value = product.description;
+            document.getElementById('productImage').value = product.image;
+            document.getElementById('productFeatured').checked = product.featured;
+            
+            // Ubah form untuk edit
+            const addForm = document.getElementById('addProductForm');
+            const submitBtn = addForm.querySelector('button[type="submit"]');
+            
+            submitBtn.innerHTML = '<i class="fas fa-save"></i> Update Produk';
+            submitBtn.onclick = function(e) {
+                e.preventDefault();
+                
+                // Update produk
+                product.name = document.getElementById('productName').value;
+                product.category = document.getElementById('productCategory').value;
+                product.price = parseInt(document.getElementById('productPrice').value);
+                product.stock = parseInt(document.getElementById('productStock').value);
+                product.description = document.getElementById('productDescription').value;
+                product.image = document.getElementById('productImage').value;
+                product.featured = document.getElementById('productFeatured').checked;
+                
+                saveToLocalStorage('meyidolls_products', products);
+                
+                alert('Produk berhasil diupdate!');
+                addForm.reset();
+                submitBtn.innerHTML = '<i class="fas fa-plus"></i> Tambah Produk';
+                submitBtn.onclick = null;
+                renderComponent('admin');
+            };
+            
+            // Scroll ke form
+            document.getElementById('productName').scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // Hapus produk
+        function deleteProduct(productId) {
+            if (!confirm('Apakah Anda yakin ingin menghapus produk ini?')) return;
+            
+            const products = initializeProducts();
+            const filteredProducts = products.filter(p => p.id !== productId);
+            
+            saveToLocalStorage('meyidolls_products', filteredProducts);
+            alert('Produk berhasil dihapus!');
+            renderComponent('admin');
+        }
+        
+        // Contact form
+        function setupContactForm() {
+            const contactForm = document.getElementById('contactForm');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const phone = document.getElementById('phone').value;
+                    const message = document.getElementById('message').value;
+                    
+                    const whatsappMessage = `Halo, saya ${name} (${email}, ${phone}). 
+Saya ingin menghubungi MeyiDolls mengenai:
+${message}`;
+                    
+                    const encodedMessage = encodeURIComponent(whatsappMessage);
+                    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`, '_blank');
+                    
+                    this.reset();
+                    alert('Pesan akan dibuka di WhatsApp!');
+                });
+            }
+        }
+        
+        // ==================== SPA ROUTER ====================
+        
+        // Render komponen berdasarkan route
+        function renderComponent(page) {
+            const content = document.getElementById('dynamic-content');
+            const loading = document.getElementById('loading');
+            
+            if (!content) return;
+            
+            // Show loading
+            loading.classList.remove('hidden');
+            
+            setTimeout(() => {
+                let html = '';
+                
+                switch(page) {
+                    case 'home':
+                        html = renderHome();
+                        break;
+                    case 'products':
+                        html = renderProducts();
+                        break;
+                    case 'limited':
+                        html = renderLimited();
+                        break;
+                    case 'about':
+                        html = renderAbout();
+                        break;
+                    case 'contact':
+                        html = renderContact();
+                        break;
+                    case 'admin':
+                        if (checkAdminLogin()) {
+                            html = renderAdminDashboard();
+                        } else {
+                            html = renderAdminLogin();
+                        }
+                        break;
+                    default:
+                        html = renderHome();
+                }
+                
+                content.innerHTML = html;
+                loading.classList.add('hidden');
+                
+                // Setup event listeners berdasarkan halaman
+                setupPageSpecificEvents(page);
+            }, 300);
+        }
+        
+        // Setup events berdasarkan halaman
+        function setupPageSpecificEvents(page) {
+            switch(page) {
+                case 'home':
+                    initSlider();
+                    setupSearch();
+                    setupFilterButtons();
+                    break;
+                case 'products':
+                    setupSearch();
+                    setupFilterButtons();
+                    break;
+                case 'limited':
+                    setupSearch();
+                    break;
+                case 'contact':
+                    setupContactForm();
+                    break;
+                case 'admin':
+                    if (checkAdminLogin()) {
+                        setupAddProduct();
+                    } else {
+                        setupAdminLogin();
+                    }
+                    break;
+            }
+        }
+        
+        // Handle hash change untuk SPA
+        function handleHashChange() {
+            const hash = window.location.hash.slice(1);
+            let page = 'home';
+            
+            if (hash === '/produk' || hash.startsWith('/produk')) page = 'products';
+            else if (hash === '/koleksi') page = 'limited';
+            else if (hash === '/about') page = 'about';
+            else if (hash === '/contact') page = 'contact';
+            else if (hash === '/admin') page = 'admin';
+            
+            renderComponent(page);
+        }
+        
+        // ==================== INITIALIZATION ====================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Inisialisasi data
+            initializeProducts();
+            initializeOrders();
+            
+            // Render header dan footer
+            document.getElementById('header-container').innerHTML = renderHeader();
+            document.getElementById('footer-container').innerHTML = renderFooter();
+            
+            // Setup SPA routing
+            window.addEventListener('hashchange', handleHashChange);
+            
+            // Initial render
+            handleHashChange();
+            
+            // Setup global event listeners
+            setupFilterButtons();
+        });
+    </script>
+</body>
+</html>
